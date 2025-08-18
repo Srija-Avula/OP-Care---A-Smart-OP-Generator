@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OP Care — Smart OP Generator</title>
+  <meta name="description" content="OP Care — an intelligent OP generator that simplifies and speeds up the process of creating optimized opening posts (OPs) for healthcare, events, social media, and academic projects." />
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --card:#0b1220;
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.72);
+      --radius:16px;
+      --text:#e6eef8;
+    }
+    body.light{
+      --bg1:#ffffff;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --card:#f5f7fa;
+      --glass: rgba(0,0,0,0.04);
+      --muted: rgba(20,20,20,0.72);
+      --text:#111111;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                  linear-gradient(180deg,var(--bg1),#071029 80%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 30px rgba(6,182,212,0.08)}
+    .logo span{font-family: Georgia, serif;font-size:20px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    .theme-toggle{margin-left:20px;cursor:pointer;padding:8px 14px;border-radius:8px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;font-weight:700;border:0}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:48px 0}
+    .eyebrow{display:inline-block;padding:6px 10px;background:linear-gradient(90deg,rgba(124,58,237,0.12),rgba(6,182,212,0.06));color:var(--accent2);border-radius:999px;font-weight:700;font-size:13px}
+    h1{font-size:42px;line-height:1.05;margin:18px 0}
+    p.lead{color:var(--muted);font-size:16px;margin-bottom:22px}
+    .cta{display:flex;gap:14px}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 8px 30px rgba(124,58,237,0.18);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:var(--radius);padding:20px;box-shadow:0 10px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .feature{display:flex;gap:12px;align-items:start}
+    .badge{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:grid;place-items:center;font-weight:800;color:#fff}
+    .phone-mock{width:100%;height:620px;background:linear-gradient(180deg,#041427, #052034);border-radius:22px;padding:18px;position:relative;overflow:hidden}
+    .phone-screen{width:100%;height:100%;background:linear-gradient(180deg,#071a2b, #03101a);border-radius:14px;padding:20px;color:#bfe9f4}
+    .mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .chip{width:56px;height:8px;border-radius:999px;background:rgba(255,255,255,0.06)}
+    .sample-item{margin-top:8px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px}
+
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0}
+    .feat{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);}
+    .footer{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .phone-mock{height:520px}
+      .features-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      header{flex-direction:column;align-items:flex-start}
+      nav{margin-top:12px}
+      h1{font-size:28px}
+      .features-grid{grid-template-columns:1fr}
+      .phone-mock{height:420px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><span>OP</span></div>
+        <div>
+          <div style="font-weight:800;font-size:18px">OP Care</div>
+          <div style="font-size:12px;color:var(--muted)">Smart OP Generator</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contact</a>
+        <a  href="Login Page.html" style="margin-left:22px">Login</a>
+        <button class="theme-toggle" id="theme-toggle">Toggle Theme</button>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section>
+        <div class="eyebrow">Healthcare • AI-powered</div>
+        <h1>Generate Professional and Optimized OP reports in seconds.</h1>
+        <p class="lead">OP Care is a smart OP generator designed for hospitals and clinics. It automates the creation of Out-Patient (OP) slips and reports, helping doctors and staff save time, reduce errors, and deliver accurate, professional patient records instantly.</p>
+        <div class="cta">
+          <button class="btn btn-primary" id="get-started">
+            <a href="Sign-up Page.html">Get Started — It's free</a>
+          </button>
+          <button class="btn btn-ghost" id="watch-demo">Watch demo</button>
+        </div>
+
+        <div style="margin-top:22px" class="card">
+          <div style="font-weight:800">How It Works</div>
+          <div class="feature-list">
+            <div class="feature"><div class="badge">1</div><div><strong>Choose Department</strong><div style="color:var(--muted)">General, Pediatrics, Cardiology, etc.</div></div></div>
+            <div class="feature"><div class="badge">2</div><div><strong>Enter Patient Details</strong><div style="color:var(--muted)">Name, Age, Gender, Symptoms</div></div></div>
+            <div class="feature"><div class="badge">3</div><div><strong>Generate OP</strong><div style="color:var(--muted)">Automated OP with prescription & diagnosis</div></div></div>
+            <div class="feature"><div class="badge">4</div><div><strong>Download/Print</strong><div style="color:var(--muted)">Get OP instantly in PDF format</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="phone-mock card" role="img" aria-label="OP Care preview">
+          <div class="phone-screen">
+            <div class="mock-top">
+              <div style="font-weight:800">OP Care</div>
+              <div class="chip"></div>
+            </div>
+            <div class="sample-item">
+              <div style="font-weight:700">Patient: John Doe</div>
+              <div style="color:var(--muted);font-size:14px;margin-top:8px">Age: 42 | Dept: Cardiology</div>
+              <div style="color:var(--muted);font-size:14px;margin-top:8px">Diagnosis: Hypertension</div>
+            </div>
+            <div class="sample-item" style="margin-top:12px">
+              <div style="font-weight:700">Prescription</div>
+              <div style="color:var(--muted);font-size:14px;margin-top:8px">Tab. Amlodipine 5mg OD</div>
+              <div style="color:var(--muted);font-size:14px;margin-top:4px">Tab. Aspirin 75mg OD</div>
+            </div>
+
+            <div style="position:absolute;bottom:18px;left:18px;right:18px;display:flex;gap:8px">
+              <div style="flex:1;background:rgba(255,255,255,0.02);padding:10px;border-radius:12px;text-align:center;font-weight:700">Download</div>
+              <div style="flex:1;background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:10px;border-radius:12px;text-align:center;font-weight:700">Print</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="features" class="features-grid">
+      <div class="feat card"><strong>AI-Powered Reports</strong><div style="color:var(--muted);margin-top:8px">Generate accurate OP slips and reports instantly using AI.</div></div>
+      <div class="feat card"><strong>Error Reduction</strong><div style="color:var(--muted);margin-top:8px">Avoid manual mistakes with structured and automated entries.</div></div>
+      <div class="feat card"><strong>Time Efficient</strong><div style="color:var(--muted);margin-top:8px">Doctors and staff save valuable time with instant OP generation.</div></div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; OP Care — 2025</div>
+      <div id="contact">Made with ♥ for Healthcare — <a href="#contact" style="color:var(--muted);text-decoration:none">Contact</a></div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('get-started').addEventListener('click', ()=>{
+      window.location.href = 'signup.html';
+    });
+    document.getElementById('btn-login').addEventListener('click', (e)=>{e.preventDefault(); window.location.href='login.html'});
+    document.getElementById('watch-demo').addEventListener('click', ()=>{
+      window.scrollTo({top:document.getElementById('features').offsetTop - 40, behavior:'smooth'});
+    });
+
+    // theme toggle
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', ()=>{
+      document.body.classList.toggle('light');
+    });
+
+    // animations
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.card, .logo, h1, .phone-mock').forEach((el,i)=>{
+        el.style.opacity=0; el.style.transform='translateY(10px)';
+        setTimeout(()=>{el.style.transition='all 550ms cubic-bezier(.2,.9,.2,1)'; el.style.opacity=1; el.style.transform='translateY(0)';}, 120*i);
+      });
+    });
+  </script>
+</body>
+</html>
